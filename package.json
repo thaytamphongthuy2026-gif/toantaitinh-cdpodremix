@@ -1,0 +1,47 @@
+{
+  "name": "cartoon-shorts-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "2D card characters in a painted 3D world, rendered with three.js inside Remotion. A skill, a character kit, an example scene and checkers.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-proxy.mjs",
+    "build": "NODE_OPTIONS=--max-old-space-size=1280 remotion bundle shorts/check_var/index.ts --out-dir=dist",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "fetch-assets": "node scripts/fetch_assets.mjs",
+    "generate-voice": "node scripts/generate_voiceover.mjs",
+    "studio": "remotion studio shorts/check_var/index.ts",
+    "studio:pirate": "remotion studio examples/pirate_ship/index.ts",
+    "still": "remotion still shorts/check_var/index.ts CheckVarFull out/check_var_still.png --frame=48 --scale=0.5 --gl=angle --timeout=120000",
+    "render:full": "remotion render shorts/check_var/index.ts CheckVarFull out/check_var_full.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
+    "render:short1": "remotion render shorts/check_var/index.ts CheckVarShort1 out/check_var_short1.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
+    "render:short2": "remotion render shorts/check_var/index.ts CheckVarShort2 out/check_var_short2.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
+    "render:test": "remotion render examples/pirate_ship/index.ts PirateShip out/test.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
+    "render:clean": "remotion render examples/pirate_ship/index.ts PirateShipNoCaptions out/clean.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
+    "render": "remotion render examples/pirate_ship/index.ts PirateShip out/pirate_ship.mp4 --gl=angle --concurrency=2 --timeout=120000",
+    "check": "esbuild shorts/check_var/checks.ts --bundle --platform=node --outfile=out/checks_var.cjs --log-level=error && node out/checks_var.cjs",
+    "check:pirate": "esbuild examples/pirate_ship/checks.ts --bundle --platform=node --outfile=out/checks.cjs --log-level=error && node out/checks.cjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@react-three/fiber": "8.17.10",
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/media": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@remotion/three": "4.0.539",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.539",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/three": "0.169.0",
+    "esbuild": "0.28.1",
+    "typescript": "7.0.2"
+  }
+}

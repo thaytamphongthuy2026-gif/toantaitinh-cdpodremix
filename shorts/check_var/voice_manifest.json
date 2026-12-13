@@ -1,0 +1,134 @@
+{
+  "audioReady": false,
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Mako",
+  "accent": "Southern Vietnamese (Nam Bộ / Sài Gòn / Miền Tây)",
+  "fps": 30,
+  "sfxSlam": "audio/check_var/sfx_slam.wav",
+  "totalFrames": 4116,
+  "totalSec": 137.2,
+  "segments": [
+    {
+      "id": "s01_hook",
+      "speaker": "dad",
+      "text": "Bài dễ ẹt vậy mà cũng hổng biết làm! Đầu óc con để đâu vậy Khoa?",
+      "audioFile": "audio/check_var/s01_hook.wav",
+      "durationSec": 4.4,
+      "audioFrames": 132,
+      "startFrame": 6,
+      "endFrame": 146
+    },
+    {
+      "id": "s02_slam",
+      "speaker": "narrator",
+      "text": "Tui đập tay xuống bàn cái rầm. Thằng Khoa lớp bốn giật bắn người, bóp chặt cây viết. Mắt nó rời khỏi quyển tập có ba vết gôm tẩy muốn rách giấy, liếc trộm lên mặt tui. Tui càng bực, kêu nó làm xong mới được đi ngủ rồi bỏ ra ngoài.",
+      "audioFile": "audio/check_var/s02_slam.wav",
+      "durationSec": 13.8,
+      "audioFrames": 414,
+      "startFrame": 146,
+      "endFrame": 572
+    },
+    {
+      "id": "s03_pause_var",
+      "speaker": "narrator",
+      "text": "Khoan, dừng ngay ở đây! Mấy ba mẹ check VAR giùm tui pha này coi: giảng ba lần không hiểu, tui la vậy đúng hay sai? Gặp nhà mấy bạn thì xử sao? Comment trước rồi coi tiếp nha!",
+      "audioFile": "audio/check_var/s03_pause_var.wav",
+      "durationSec": 10.6,
+      "audioFrames": 318,
+      "startFrame": 572,
+      "endFrame": 902
+    },
+    {
+      "id": "s04_rewind_intro",
+      "speaker": "narrator",
+      "text": "Khuya đó nằm bình tĩnh tua lại trong đầu, tui mới giật mình thấy tới ba chỗ bất thường mà lúc đang nóng máu tui bỏ qua sạch.",
+      "audioFile": "audio/check_var/s04_rewind_intro.wav",
+      "durationSec": 7.6,
+      "audioFrames": 228,
+      "startFrame": 902,
+      "endFrame": 1140
+    },
+    {
+      "id": "s05_var1_clock",
+      "speaker": "narrator",
+      "text": "Chỗ thứ nhất — Khoan vội trách tui! Nhìn lại đồng hồ lúc đó: chín giờ rưỡi tối. Tui chạy việc cả ngày muốn xỉu. Thằng nhỏ đi học từ sáng tới chiều, mắt đã díp lại. Cả hai cha con đều cạn pin. Ý tui muốn con hiểu bài cho kịp kiểm tra là hoàn toàn tốt — nhưng ép một đứa nhỏ buồn ngủ rũ rượi giải toán lúc nửa đêm là sai ngay từ giờ giấc rồi.",
+      "audioFile": "audio/check_var/s05_var1_clock.wav",
+      "durationSec": 19.6,
+      "audioFrames": 588,
+      "startFrame": 1140,
+      "endFrame": 1740
+    },
+    {
+      "id": "s06_var2_eraser",
+      "speaker": "narrator",
+      "text": "Chỗ thứ hai — Ba vết gôm tẩy trên tập. Lúc nãy tui chửi nó lười, đầu óc trên mây. Nhưng tua kỹ lại đi: nếu nó lười, nó đã bỏ giấy trắng tinh. Đằng này nó tẩy tới muốn rách giấy! Tức là trước khi tui ngồi xuống, nó đã tự vắt óc làm đi làm lại ba lần mà vẫn kẹt. Nó đang cần người gỡ rối, chứ đâu cần thêm một ông ba ngồi kế bên đập bàn.",
+      "audioFile": "audio/check_var/s06_var2_eraser.wav",
+      "durationSec": 19.8,
+      "audioFrames": 594,
+      "startFrame": 1740,
+      "endFrame": 2346
+    },
+    {
+      "id": "s07_var3_eyes",
+      "speaker": "narrator",
+      "text": "Chỗ thứ ba — Đôi mắt nó liếc trộm mặt tui. Ngay giây tui quát câu đó, tay nó siết chặt cây viết, mắt rời khỏi đề toán. Nhìn thẳng vô sự thật đi: lúc đó não nó đâu còn giải toán nữa! Não nó bật chế độ phòng thủ, canh coi mặt ba còn giận hổng, sợ bị la tiếp. Chính câu quát của tui khóa cứng não nó lại, chứ không phải nó dốt.",
+      "audioFile": "audio/check_var/s07_var3_eyes.wav",
+      "durationSec": 18.8,
+      "audioFrames": 564,
+      "startFrame": 2346,
+      "endFrame": 2924
+    },
+    {
+      "id": "s08_next_night",
+      "speaker": "narrator",
+      "text": "Tối hôm sau, tui đổi bài. Bảy giờ rưỡi ăn cơm xong, nghỉ chút là vô bàn liền, không để tới khuya. Gặp câu khó, nó lại cắn viết. Máu nóng suýt dâng lên nữa, tui nuốt xuống, đổi cách nói trong đúng ba giây:",
+      "audioFile": "audio/check_var/s08_next_night.wav",
+      "durationSec": 11.4,
+      "audioFrames": 342,
+      "startFrame": 2924,
+      "endFrame": 3274
+    },
+    {
+      "id": "s09_dad_apology",
+      "speaker": "dad",
+      "text": "Khoa, hôm qua ba hơi nóng, ba xin lỗi nha. Chỗ nào con đang kẹt, chỉ ba coi hai cha con mình gỡ chung thử.",
+      "audioFile": "audio/check_var/s09_dad_apology.wav",
+      "durationSec": 6.6,
+      "audioFrames": 198,
+      "startFrame": 3274,
+      "endFrame": 3482
+    },
+    {
+      "id": "s10_khoa_try",
+      "speaker": "narrator",
+      "text": "Nó không tự dưng hóa thiên tài làm cái rụp đâu. Nó vẫn gãi đầu, vẫn giải sai thêm lần nữa. Nhưng lần này tay nó không bóp chặt cây viết. Mắt nó dán thẳng vô đề toán, còn hỏi ngược lại tui:",
+      "audioFile": "audio/check_var/s10_khoa_try.wav",
+      "durationSec": 11.2,
+      "audioFrames": 336,
+      "startFrame": 3482,
+      "endFrame": 3824
+    },
+    {
+      "id": "s11_khoa_question",
+      "speaker": "khoa",
+      "text": "Ba ơi, chỗ này mình chia trước hay cộng trước?",
+      "audioFile": "audio/check_var/s11_khoa_question.wav",
+      "durationSec": 3.0,
+      "audioFrames": 90,
+      "startFrame": 3824,
+      "endFrame": 3924
+    },
+    {
+      "id": "s12_ending",
+      "speaker": "narrator",
+      "text": "Hóa ra con nít không sợ bài khó. Nó chỉ sợ cái mặt cau có của mình ngồi kế bên thôi.",
+      "audioFile": "audio/check_var/s12_ending.wav",
+      "durationSec": 5.8,
+      "audioFrames": 174,
+      "startFrame": 3924,
+      "endFrame": 4116
+    }
+  ],
+  "short1Ids": ["s01_hook", "s06_var2_eraser", "s12_ending"],
+  "short2Ids": ["s01_hook", "s07_var3_eyes", "s09_dad_apology", "s12_ending"]
+}
