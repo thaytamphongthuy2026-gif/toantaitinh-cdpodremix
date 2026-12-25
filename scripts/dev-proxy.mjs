@@ -109,10 +109,23 @@ function loadDotEnv() {
   }
 }
 
+const TARGET_VOICE = "Fenrir";
+const TARGET_VOICE_PROFILE =
+  "Speak in a witty, expressive, energetic natural, warm, lively Southern Vietnamese (Saigon) accent, punchy pace, crisp Vietnamese numbers.";
+
+function voiceNeedsRegen() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
+    return raw.voice !== TARGET_VOICE || raw.voiceProfile !== TARGET_VOICE_PROFILE;
+  } catch {
+    return true;
+  }
+}
+
 function voiceAssetsReady() {
   try {
     const raw = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
-    if (!raw.audioReady) return false;
+    if (!raw.audioReady || raw.voice !== TARGET_VOICE || raw.voiceProfile !== TARGET_VOICE_PROFILE) return false;
   } catch {
     return false;
   }
@@ -211,8 +224,11 @@ function ensureVoiceThenStudio() {
     return;
   }
   bootState = "generating_voice";
-  logBoot("Generating Southern Vietnamese Mako voiceover with Gemini 3.8 TTS...");
-  const gen = spawn(process.execPath, [path.resolve("scripts/generate_voiceover.mjs")], {
+  const forceRegen = voiceNeedsRegen();
+  logBoot(`Generating Southern Vietnamese ${TARGET_VOICE} voiceover with Gemini 3.8 TTS${forceRegen ? " (forced refresh)" : ""}...`);
+  const genArgs = [path.resolve("scripts/generate_voiceover.mjs")];
+  if (forceRegen) genArgs.push("--force");
+  const gen = spawn(process.execPath, genArgs, {
     env: { ...process.env },
   });
   gen.stdout.on("data", (d) => logBoot(d.toString()));
@@ -505,7 +521,7 @@ const server = http.createServer((req, res) => {
       "content-type": "text/plain; charset=utf-8",
       "retry-after": "3",
     });
-    res.end("Generating Southern Vietnamese Mako voiceover, starting Remotion Studio shortly...");
+    res.end("Generating Southern Vietnamese Fenrir voiceover, starting Remotion Studio shortly...");
     return;
   }
 

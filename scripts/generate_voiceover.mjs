@@ -1,4 +1,4 @@
-// Server-side voiceover generator for Check VAR using Gemini 3.8 Flash TTS (voice: Mako, Southern Vietnamese accent).
+// Server-side voiceover generator for Check VAR using Gemini 3.8 Flash TTS (voice: Fenrir, Southern Vietnamese Saigon accent).
 // Batches non-standalone segments into 6 total TTS requests to stay well within free-tier daily quotas,
 // then splits batched WAVs cleanly at silence valleys aligned by Gemini 2.5 Flash timestamps.
 // Usage: node scripts/generate_voiceover.mjs [--force]
@@ -23,9 +23,9 @@ function loadDotEnv() {
 }
 loadDotEnv();
 
-const apiKey = process.env.GEMINI_API_KEY1 || process.env.GEMINI_API_KEY;
+const apiKey = process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY1;
 if (!apiKey) {
-  console.error("Missing GEMINI_API_KEY1 / GEMINI_API_KEY in environment.");
+  console.error("Missing GEMINI_API_KEY / GEMINI_API_KEY1 in environment.");
   process.exit(1);
 }
 
@@ -52,8 +52,12 @@ const FPS = 30;
 const OUT_DIR = path.resolve("public/audio/check_var");
 const MANIFEST_PATH = path.resolve("shorts/check_var/voice_manifest.json");
 
+const VOICE_NAME = "Fenrir";
+const VOICE_PROFILE =
+  "Speak in a witty, expressive, energetic natural, warm, lively Southern Vietnamese (Saigon) accent, punchy pace, crisp Vietnamese numbers.";
+
 const SOUTHERN_BASE =
-  "Native Southern Vietnamese male voice (giọng Nam Bộ / Sài Gòn / Miền Tây chuẩn gốc). " +
+  `${VOICE_PROFILE} ` +
   "Natural Southern Vietnamese pronunciation, soft open vowels, gentle Southern tone contours ('tui', 'hổng', 'giùm', 'coi', 'vô', 'nha'). " +
   "CRITICAL: Maintain 100% authentic Southern Vietnamese (Saigon / Mekong Delta) accent throughout — NEVER drift into Northern/Hanoi accent.";
 
@@ -133,7 +137,7 @@ const SEGMENTS = [
     speaker: "khoa",
     padAfterFrames: 10,
     style:
-      "Native Southern Vietnamese (Saigon / Miền Tây) innocent curious 9-year-old boy tone, gentle and earnest asking his dad a math question. Strictly Southern Vietnamese pronunciation — NEVER Northern accent.",
+      `${VOICE_PROFILE} Innocent, curious 9-year-old Saigon boy tone, gentle and earnest asking his dad a math question. Strictly Southern Vietnamese pronunciation — NEVER Northern accent.`,
     text: "Ba ơi, chỗ này mình chia trước hay cộng trước?",
   },
   {
@@ -145,7 +149,7 @@ const SEGMENTS = [
   },
 ];
 
-// 6 total TTS requests so every segment gets authentic Mako Southern Vietnamese voice
+// 6 total TTS requests so every segment gets authentic Fenrir Southern Vietnamese voice
 // while staying within strict free-tier daily quotas.
 const BATCHES = [
   ["s01_hook"],
@@ -405,35 +409,48 @@ let activeModel = "gemini-3.8-flash-tts";
 
 async function generateBatch(segs, attempt = 0) {
   const label = segs.map((s) => s.id).join("+");
-  const parts = segs.map((s, idx) => ({
+  const input = segs.map((s, idx) => ({
+    type: "text",
     text: idx < segs.length - 1 ? `${s.text} ...` : s.text,
-    speechMetadata: { style: s.style },
+    annotations: [
+      {
+        type: "speech_metadata",
+        style: s.style,
+      },
+    ],
   }));
 
   try {
-    const res = await ttsAi.models.generateContent({
+    const interaction = await ttsAi.interactions.create({
       model: activeModel,
-      contents: [{ role: "user", parts }],
-      config: {
-        responseModalities: ["AUDIO"],
-        speechConfig: {
-          voiceConfig: {
-            prebuiltVoiceConfig: { voiceName: "Mako" },
+      input,
+      response_format: { type: "audio" },
+      generation_config: {
+        speech_config: [
+          {
+            language: "vi-VN",
+            voice: VOICE_NAME,
           },
-        },
+        ],
       },
+      store: false,
     });
-    const b64 = res.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+    const b64 = interaction.output_audio?.data;
     if (!b64) throw new Error("No audio data returned");
     return Buffer.from(b64, "base64");
   } catch (err) {
     const msg = String(err.message || "");
-    if (msg.includes("PerDay") && activeModel === "gemini-3.8-flash-tts") {
-      console.warn(`Daily free-tier quota reached on gemini-3.8-flash-tts; switching to gemini-3.8-flash-lite-tts (voice: Mako)...`);
+    const status = err && typeof err === "object" ? err.status : undefined;
+    if ((msg.includes("PerDay") || msg.toLowerCase().includes("daily")) && activeModel === "gemini-3.8-flash-tts") {
+      console.warn(`Daily free-tier quota reached on gemini-3.8-flash-tts; switching to gemini-3.8-flash-lite-tts (voice: ${VOICE_NAME})...`);
       activeModel = "gemini-3.8-flash-lite-tts";
       return generateBatch(segs, 0);
     }
-    if (attempt < 5 && !msg.includes("PerDay")) {
+    const isNonRetryable =
+      (status === 400 || status === 401 || status === 403 || status === 404) &&
+      !msg.includes("429") &&
+      !msg.includes("RESOURCE_EXHAUSTED");
+    if (!isNonRetryable && attempt < 5 && !msg.includes("PerDay")) {
       const m = msg.match(/retry in (\d+(?:\.\d+)?)s/i);
       const waitMs = m ? Math.ceil(Number(m[1]) * 1000) + 2000 : 22000;
       console.warn(`Rate limit / retry ${attempt + 1} for ${label} (${activeModel}): waiting ${(waitMs / 1000).toFixed(1)}s...`);
@@ -468,7 +485,7 @@ for (const batchIds of BATCHES) {
     continue;
   }
 
-  console.log(`Generating batch [${batchIds.join(", ")}] with ${activeModel} (voice: Mako)...`);
+  console.log(`Generating batch [${batchIds.join(", ")}] with ${activeModel} (voice: ${VOICE_NAME})...`);
   const rawWav = await generateBatch(segs);
   const splitWavs = await splitBatchWav(rawWav, segs);
   for (let i = 0; i < segs.length; i++) {
@@ -505,8 +522,9 @@ for (const seg of SEGMENTS) {
 const manifest = {
   audioReady: true,
   model: activeModel,
-  voice: "Mako",
-  accent: "Southern Vietnamese (Nam Bộ / Sài Gòn / Miền Tây)",
+  voice: VOICE_NAME,
+  voiceProfile: VOICE_PROFILE,
+  accent: "Southern Vietnamese (Saigon / Nam Bộ / Miền Tây)",
   fps: FPS,
   sfxSlam: "audio/check_var/sfx_slam.wav",
   totalFrames: cursorFrame,

@@ -1,4 +1,4 @@
-// Check VAR · THE SCENE: Full Video master + true Shorts cuts with real Gemini 3.8 Flash TTS (Mako Southern Vietnamese) audio.
+// Check VAR · THE SCENE: Full Video master + true Shorts cuts with real Gemini 3.8 Flash TTS (Fenrir Southern Vietnamese Saigon) audio.
 import React, { useLayoutEffect, useMemo } from "react";
 import { Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
